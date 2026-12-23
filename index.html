@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Authentic — hierarchical attendance you cannot fake. Timetable attendance with fingerprint proof for schools and companies, by Imiahu Israel Osas, Ozoro, Delta State, Nigeria." />
+<link rel="icon" href="data:," />
+<title>Authentic — Attendance you cannot fake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f7f9f8;
+    --surface:#ffffff;
+    --ink:#10231f;
+    --muted:#52665f;
+    --line:#dce5e0;
+    --accent:#0b7a5c;
+    --accent-strong:#075c45;
+    --accent-soft:#e3f2ec;
+    --amber:#b7791f;
+    --amber-soft:#fbf0d9;
+    --device:#111615;
+    --device-edge:#2b3532;
+    --shadow:0 24px 60px rgba(16,35,31,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1513;
+      --surface:#13201c;
+      --ink:#edf5f1;
+      --muted:#a7bcb3;
+      --line:#243832;
+      --accent:#35c79a;
+      --accent-strong:#7fe0c0;
+      --accent-soft:#17362c;
+      --amber:#e3b45c;
+      --amber-soft:#332a16;
+      --device:#050807;
+      --device-edge:#33413c;
+      --shadow:0 24px 60px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent-strong)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  /* header */
+  header{border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;flex-wrap:wrap}
+  .wordmark{font-family:"Archivo",sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+  .mark{width:30px;height:30px;border-radius:9px;background:var(--accent);display:grid;place-items:center;flex:none}
+  .mark svg{width:18px;height:18px}
+  nav{display:flex;gap:4px;flex-wrap:wrap}
+  nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;padding:9px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+  nav a:hover{color:var(--ink);background:var(--accent-soft)}
+  /* hero */
+  .hero{padding:56px 0 64px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .kicker{font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-strong);margin:0 0 16px}
+  h1{font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.02;font-size:clamp(42px,7vw,72px);margin:0 0 20px}
+  h1 em{font-family:"Lora",serif;font-style:italic;font-weight:500;letter-spacing:-.01em;color:var(--accent-strong)}
+  .lede{font-size:19px;color:var(--muted);margin:0 0 26px;max-width:34em}
+  .lede strong{color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+  .chips li{font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px}
+  .chips li.hot{background:var(--amber-soft);border-color:transparent;color:var(--amber)}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid transparent}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover{background:var(--accent-strong)}
+  @media (prefers-color-scheme: dark){ .btn.primary{color:#06231a} .btn.primary:hover{background:var(--accent-strong);color:#06231a} }
+  .btn.ghost{border-color:var(--line);background:var(--surface);color:var(--ink)}
+  /* device */
+  .device-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:30px}
+  .device-flex{display:flex;gap:28px;align-items:center}
+  .device-wrap{position:relative;flex:none;margin:0 auto}
+  .device{
+    width:168px;height:252px;background:var(--device);border:1px solid var(--device-edge);
+    border-radius:26px;position:relative;display:flex;flex-direction:column;align-items:center;
+    padding:22px 16px 18px;color:#dfe9e4;
+  }
+  .wake{position:absolute;right:-5px;top:64px;width:5px;height:44px;border-radius:3px;background:var(--accent)}
+  .qr{width:52px;height:52px;background:#f4f7f5;border-radius:7px;padding:6px}
+  .qr svg{width:100%;height:100%;display:block}
+  .qr-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8fa69c;margin:7px 0 0;text-align:center}
+  .sensor{
+    margin-top:auto;width:84px;height:84px;border-radius:50%;border:2px solid #2e4a41;
+    background:#16211d;cursor:pointer;display:grid;place-items:center;padding:0;min-height:84px;
+    transition:border-color .25s, box-shadow .25s;
+  }
+  .sensor svg{width:52px;height:52px}
+  .sensor:hover,.sensor:focus-visible{border-color:var(--accent);outline:none;box-shadow:0 0 0 5px var(--accent-soft)}
+  .device.matched .sensor{border-color:var(--accent);box-shadow:0 0 0 6px rgba(11,122,92,.25)}
+  .sensor-hint{font-size:12px;color:#8fa69c;margin:10px 0 0;text-align:center}
+  .notes{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .notes li{font-size:15px;line-height:1.45;color:var(--muted);padding-left:18px;position:relative}
+  .notes li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .notes strong{color:var(--ink);display:block;font-size:15px}
+  .proof-status{
+    margin:24px 0 0;border-top:1px solid var(--line);padding-top:18px;
+    display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--muted);min-height:64px
+  }
+  .proof-status .dot{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;margin-top:1px;color:#fff;font-size:14px;font-weight:800}
+  .proof-status.done{color:var(--ink)}
+  .proof-status.done .dot{background:var(--accent);border-color:var(--accent)}
+  /* sections */
+  section{padding:60px 0;border-top:1px solid var(--line)}
+  h2{font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(28px,4.4vw,40px);line-height:1.12;margin:0 0 14px}
+  .section-lede{color:var(--muted);max-width:42em;margin:0 0 36px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .step .num{font-family:"Lora",serif;font-style:italic;font-size:30px;color:var(--accent-strong);line-height:1}
+  .step h3{font-size:18px;margin:12px 0 6px}
+  .step p{color:var(--muted);margin:0;font-size:16px}
+  /* structure */
+  .structures{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .structure{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px}
+  .structure h3{margin:0 0 4px;font-size:20px;font-family:"Archivo",sans-serif}
+  .structure .sub{color:var(--muted);font-size:15px;margin:0 0 22px}
+  .chain{list-style:none;margin:0;padding:0}
+  .chain li{position:relative;padding:0 0 18px 30px;font-weight:600}
+  .chain li:last-child{padding-bottom:0}
+  .chain li::before{content:"";position:absolute;left:7px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--surface);border:2.5px solid var(--accent)}
+  .chain li:not(:last-child)::after{content:"";position:absolute;left:11px;top:24px;bottom:0;width:2px;background:var(--line)}
+  .chain li span{display:block;font-weight:400;color:var(--muted);font-size:14.5px}
+  /* features rows */
+  .rows{border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:220px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--line)}
+  .row h3{margin:0;font-size:18px;font-family:"Archivo",sans-serif}
+  .row p{margin:0;color:var(--muted);max-width:40em}
+  .row p strong{color:var(--ink)}
+  /* pricing */
+  .prices{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .price{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px}
+  .price .label{font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .price .amount{font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(34px,5vw,46px);line-height:1;margin:0}
+  .price .per{color:var(--muted);font-weight:600}
+  .price p.note{color:var(--muted);margin:14px 0 0;font-size:16px}
+  /* founder */
+  .founder{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+  .founder p{color:var(--muted);margin:0 0 16px;max-width:38em}
+  .founder p strong{color:var(--ink)}
+  .fellowship{background:var(--accent-soft);border-radius:20px;padding:28px}
+  .fellowship .label{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-strong);margin:0 0 10px}
+  .fellowship h3{font-family:"Lora",serif;font-weight:600;font-size:23px;line-height:1.3;margin:0 0 10px}
+  .fellowship p{margin:0;font-size:15.5px}
+  .status-line{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  /* contact / footer */
+  .contact{background:var(--ink);color:#e8f1ed;border-radius:24px;padding:38px;margin-bottom:64px}
+  @media (prefers-color-scheme: dark){ .contact{background:var(--surface);border:1px solid var(--line);color:var(--ink)} }
+  .contact h2{color:inherit;margin-bottom:10px}
+  .contact p{color:#b9cdc4;margin:0 0 26px;max-width:36em}
+  @media (prefers-color-scheme: dark){ .contact p{color:var(--muted)} }
+  .contact-links{display:flex;flex-wrap:wrap;gap:12px}
+  .contact .btn.primary{background:#fff;color:#10231f}
+  .contact .btn.ghost{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+  @media (prefers-color-scheme: dark){
+    .contact .btn.primary{background:var(--accent);color:#06231a}
+    .contact .btn.ghost{border-color:var(--line);color:var(--ink)}
+  }
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;gap:40px;padding:40px 0 48px}
+    .steps{grid-template-columns:1fr;gap:22px}
+    .structures,.prices,.founder{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr;gap:6px}
+    section{padding:46px 0}
+    .contact{padding:28px 24px}
+  }
+  @media (max-width:520px){
+    .device-flex{flex-direction:column;gap:24px}
+    .device-card{padding:24px 20px}
+    nav a{padding:9px 8px;font-size:14.5px}
+    nav a:nth-child(2),nav a:nth-child(4){display:none}
+  }
+  @media print{
+    nav,.cta,.contact-links{display:none}
+    body{background:#fff}
+    .device-card,.structure,.price{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="wordmark">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 11a3 3 0 0 1 3 3c0 2.5-.5 4.5-1.5 6"/><path d="M9 14c0 3-.6 5-1.8 7"/><path d="M6.5 10.5A7 7 0 0 1 19 13c0 2-.2 4-.7 5.8"/><path d="M5 13c0 3.4-.7 6.2-2 8.5"/></svg>
+      </span>
+      Authentic
+    </div>
+    <nav aria-label="Page sections">
+      <a href="#how">How it works</a>
+      <a href="#structure">Structure</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#founder">Founder</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <p class="kicker">Hierarchical attendance for schools &amp; companies</p>
+      <h1>Attendance you <em>cannot fake.</em></h1>
+      <p class="lede">Authentic ties every “present” to two proofs at once: the <strong>timetable window</strong> for that class or team, and the <strong>fingerprint of the person</strong> standing there. No signing for a friend. No paper register to fill in later.</p>
+      <ul class="chips">
+        <li class="hot">Prototype Development Stage</li>
+        <li>Pilot planned in two faculties</li>
+        <li>Ozoro, Delta State, Nigeria</li>
+      </ul>
+      <div class="cta">
+        <a class="btn primary" href="#contact">Contact the founder</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+    </div>
+
+    <div class="device-card">
+      <div class="device-flex">
+        <div class="device-wrap">
+          <div class="device" id="device">
+            <span class="wake" aria-hidden="true"></span>
+            <div class="qr" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="#10231f"><rect x="0" y="0" width="12" height="12"/><rect x="3" y="3" width="6" height="6" fill="#f4f7f5"/><rect x="28" y="0" width="12" height="12"/><rect x="31" y="3" width="6" height="6" fill="#f4f7f5"/><rect x="0" y="28" width="12" height="12"/><rect x="3" y="31" width="6" height="6" fill="#f4f7f5"/><rect x="17" y="2" width="4" height="4"/><rect x="22" y="8" width="4" height="4"/><rect x="16" y="16" width="5" height="5"/><rect x="26" y="17" width="4" height="4"/><rect x="34" y="24" width="4" height="4"/><rect x="18" y="28" width="4" height="4"/><rect x="27" y="31" width="5" height="5"/><rect x="8" y="18" width="4" height="4"/></svg>
+            </div>
+            <p class="qr-label">Sealed QR label</p>
+            <button class="sensor" id="sensor" type="button" aria-label="Tap the fingerprint sensor to see the attendance flow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#35c79a" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 11a3 3 0 0 1 3 3c0 2.5-.5 4.5-1.5 6"/><path d="M9 14c0 3-.6 5-1.8 7"/><path d="M6.5 10.5A7 7 0 0 1 19 13c0 2-.2 4-.7 5.8"/><path d="M5 13c0 3.4-.7 6.2-2 8.5"/><path d="M12 4a9 9 0 0 1 9 9"/></svg>
+            </button>
+            <p class="sensor-hint">Tap the sensor</p>
+          </div>
+        </div>
+        <ul class="notes">
+          <li><strong>The mini device</strong>Small, black, no screen — mounted where the class or team meets.</li>
+          <li><strong>Sealed QR</strong>Scanned once to bind the device to its class or team.</li>
+          <li><strong>AS608 fingerprint sensor</strong>Fast sign-in and sign-out, in seconds.</li>
+          <li><strong>Battery + side wake button</strong>Wakes for the timetable window, sleeps after.</li>
+        </ul>
+      </div>
+      <p class="proof-status" id="proofStatus" role="status">
+        <span class="dot" id="proofDot" aria-hidden="true"></span>
+        <span id="proofText">Illustration of the mini device design. Tap the sensor to walk through a sign-in.</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- HOW -->
+  <section id="how">
+    <h2>How a present mark is earned</h2>
+    <p class="section-lede">The timetable decides when attendance can happen. The fingerprint decides who it belongs to. Both must agree before anyone is marked present.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>The timetable opens the window</h3>
+        <p>A Layer Admin enters the class timetable or team schedule once. When a session’s time comes, its window opens on the mini device.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>The person proves it is them</h3>
+        <p>Each student or worker places their finger on the device to sign in, and again to sign out — seconds, even for a full class.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>The structure sees the truth</h3>
+        <p>Present and absent land inside the organisation’s own structure, so a department, faculty, or head office reads attendance for exactly its own branch.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRUCTURE -->
+  <section id="structure">
+    <h2>One structure, two settings</h2>
+    <p class="section-lede">Authentic mirrors how the organisation already runs. Accounts are created down the chain by invite link, and every level sees only its own branch — never another faculty’s or branch’s people.</p>
+    <div class="structures">
+      <div class="structure">
+        <h3>For schools</h3>
+        <p class="sub">Universities, polytechnics, and colleges</p>
+        <ol class="chain">
+          <li>Head Office</li>
+          <li>Faculty</li>
+          <li>Department</li>
+          <li>Class <span>Where the mini device sits and fingerprints are enrolled</span></li>
+          <li>Students</li>
+        </ol>
+      </div>
+      <div class="structure">
+        <h3>For companies</h3>
+        <p class="sub">Head offices with regions and branches</p>
+        <ol class="chain">
+          <li>Head Office</li>
+          <li>Region</li>
+          <li>Branch / Sub account</li>
+          <li>Team <span>Where the mini device sits and fingerprints are enrolled</span></li>
+          <li>Workers</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIDE -->
+  <section id="inside">
+    <h2>Inside Authentic</h2>
+    <p class="section-lede">Attendance is the core. Around it sit the two things a class or team reaches for every day — meeting live, and talking to each other — kept inside the same structure.</p>
+    <div class="rows">
+      <div class="row">
+        <h3>Live video</h3>
+        <p>Online classes and company meetings run <strong>inside the structure</strong>: a lecturer starts the session, the class joins; a faculty calls its departments, a department calls its classes. Nobody joins until the host starts, and in/out times are shown for every participant.</p>
+      </div>
+      <div class="row">
+        <h3>Messages</h3>
+        <p>WhatsApp-style messaging lives under the message icon: the whole class or team group chat, private groups members create, one-to-one chats, and level-by-level structure chats — head with a Dean, faculty with an HOD.</p>
+      </div>
+      <div class="row">
+        <h3>Attendance breakdown</h3>
+        <p>Every student or worker sees <strong>their own percentage and day-by-day sessions</strong> — present, absent, and why the figure is what it is. Leaders can view any period, from a single day to a full term, to see who qualifies and who is falling behind.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <h2>Flat pricing, per organisation</h2>
+    <p class="section-lede">No per-student or per-worker charges. One organisation pays one flat rate, however many people stand under its structure.</p>
+    <div class="prices">
+      <div class="price">
+        <p class="label">Mini device</p>
+        <p class="amount">₦100,000 <span class="per">one-time</span></p>
+        <p class="note">The fingerprint device for a class or team, bound to it by its sealed QR label.</p>
+      </div>
+      <div class="price">
+        <p class="label">Authentic subscription</p>
+        <p class="amount">₦100,000 <span class="per">/ month</span></p>
+        <p class="note">Per organisation, flat — structure, timetable attendance, Live video, and messages included.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section id="founder">
+    <div class="founder">
+      <div>
+        <h2>Built by a student who sits in the class</h2>
+        <p><strong>Imiahu Israel Osas</strong> is a cybersecurity student at <strong>Southern Delta University, Ozoro, Delta State, Nigeria</strong>. Authentic comes from the register he watches being signed for people who never came — and from a simple conviction: if attendance decides who writes an exam, it should be proof, not handwriting.</p>
+        <p>Authentic is at <strong>Prototype Development Stage</strong>. The next step is a controlled pilot in <strong>two faculties</strong>: devices mounted, timetables entered, fingerprints bound, and present/absent accuracy measured in real classrooms before wider rollout.</p>
+        <div class="status-line">
+          <ul class="chips" style="margin:0">
+            <li>Stage: Prototype Development</li>
+            <li>Pilot planned: two faculties</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="fellowship">
+        <p class="label">Fellowship</p>
+        <h3>2027 Jim Leech Mastercard Foundation Fellowship on Entrepreneurship</h3>
+        <p>Imiahu Israel Osas has been accepted into the 2027 Fellowship, Nigeria Chapter — Queen’s University (Dunin-Deshpande Innovation Centre) with the Mastercard Foundation — developing Authentic through the January–August 2027 programme.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="contact" id="contact">
+    <h2>Talk to the founder</h2>
+    <p>For pilot interest, partnership, or questions about Authentic, reach Imiahu Israel Osas directly:</p>
+    <div class="contact-links">
+      <a class="btn primary" href="https://github.com/Osasimiahu" target="_blank" rel="noopener">GitHub — github.com/Osasimiahu</a>
+      <span class="btn ghost" aria-label="LinkedIn profile name">LinkedIn — Imiahu Israel osas</span>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Authentic — attendance you cannot fake.</span>
+    <span>Imiahu Israel Osas · Ozoro, Delta State, Nigeria</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var device = document.getElementById('device');
+    var sensor = document.getElementById('sensor');
+    var status = document.getElementById('proofStatus');
+    var dot = document.getElementById('proofDot');
+    var text = document.getElementById('proofText');
+    var stage = 0;
+    var messages = [
+      'Illustration of the mini device design. Tap the sensor to walk through a sign-in.',
+      'Timetable window is open for this class. Fingerprint matched — present recorded for that student, in that class, at that time.',
+      'Session over. The same finger signs out inside the timetable window — in and out, both proven.'
+    ];
+    sensor.addEventListener('click', function () {
+      stage = (stage + 1) % messages.length;
+      text.textContent = messages[stage];
+      if (stage === 0) {
+        device.classList.remove('matched');
+        status.classList.remove('done');
+        dot.textContent = '';
+      } else {
+        device.classList.add('matched');
+        status.classList.add('done');
+        dot.textContent = '✓';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
